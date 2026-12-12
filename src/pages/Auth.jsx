@@ -4,7 +4,7 @@ import { useAuth, friendly } from '../context/AuthContext'
 export default function Auth({ mode }) {
   const { user, login, register, resetPassword } = useAuth(), nav = useNavigate()
   const [f, setF] = useState({ name:'', email:'', password:'' }), [err, setErr] = useState(''), [info, setInfo] = useState(''), [busy, setBusy] = useState(false)
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to="/dashboard" replace />
   const submit = async (e) => { e.preventDefault(); setErr(''); setInfo(''); setBusy(true)
     try {
       if (mode === 'login') { await login(f.email, f.password); nav('/dashboard') }
@@ -14,6 +14,7 @@ export default function Auth({ mode }) {
   const inp = 'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2'
   return <div className="min-h-screen grid place-items-center bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-4">
     <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+      <Link to="/" className="text-sm">Back to home</Link>
       <h1 className="text-2xl font-semibold">{mode==='login'?'Welcome back':mode==='register'?'Create account':'Reset password'}</h1>
       {mode==='register' && <input className={inp} placeholder="Name" required value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>}
       <input className={inp} type="email" placeholder="Email" required value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
