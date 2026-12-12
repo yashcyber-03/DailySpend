@@ -7,8 +7,8 @@ export default function Auth({ mode }) {
   if (user) return <Navigate to="/" replace />
   const submit = async (e) => { e.preventDefault(); setErr(''); setInfo(''); setBusy(true)
     try {
-      if (mode === 'login') { await login(f.email, f.password); nav('/') }
-      else if (mode === 'register') { await register(f.name, f.email, f.password); nav('/') }
+      if (mode === 'login') { await login(f.email, f.password); nav('/dashboard') }
+      else if (mode === 'register') { await register(f.name, f.email, f.password); nav('/dashboard') }
       else { await resetPassword(f.email); setInfo('Reset link sent. Check your inbox.') }
     } catch (x) { setErr(friendly(x)) } finally { setBusy(false) } }
   const inp = 'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2'
