@@ -1,3 +1,16 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 body { font-family: 'Manrope', system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+@layer components {
+  .heading-1 { @apply text-4xl font-semibold sm:text-5xl lg:text-6xl; text-wrap: balance; }
+  .heading-2 { @apply text-3xl font-semibold sm:text-4xl; text-wrap: balance; }
+  .heading-3 { @apply text-3xl font-semibold sm:text-4xl lg:text-5xl; text-wrap: balance; }
+  .heading-6 { @apply text-xl font-semibold; }
+  .title-3 { @apply text-base font-medium; }
+  .body-3 { @apply text-base; text-wrap: pretty; }
+  .body-6 { @apply text-sm; text-wrap: pretty; }
+  .button-md { @apply text-base font-semibold; }
+  .button-sm { @apply text-sm font-semibold; }
+  .caption-4 { @apply text-xs font-medium; }
+}
